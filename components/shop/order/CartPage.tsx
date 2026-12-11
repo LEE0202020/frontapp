@@ -12,7 +12,7 @@ import MintBanner from "../MintBanner";
 import OrderShell from "./OrderShell";
 import Checkbox from "./Checkbox";
 import RecommendCard from "./RecommendCard";
-import YellowBanner from "../YellowBanner";
+import { GuideNotice } from "../detail/GuideBlocks";
 import QuickLinks from "../QuickLinks";
 
 // 시안의 추천 상품 순서와 순위 배지
@@ -154,12 +154,11 @@ export default function CartPage() {
                 </aside>
             </div>
 
-            <YellowBanner className="mt-20 flex h-23.5 items-center pl-58">
-                <div>
-                    <p className="text-[20px] font-bold text-[#5A4A00]">엄마의 쉼도, 소중한 준비니까.</p>
-                    <p className="mt-1 text-[20px] text-[#8A7D3A]">장바구니 상품은 30일 동안 보관돼요. 품절되거나 가격이 내려가면 알려드릴게요.</p>
-                </div>
-            </YellowBanner>
+            <GuideNotice
+                className="mt-20 py-7"
+                title="엄마의 쉼도, 소중한 준비니까."
+                lines={["담아 둔 상품은 이 브라우저에 저장돼요.", "품절되거나 가격이 달라질 수 있으니, 주문 전에 한 번 더 확인해 주세요."]}
+            />
 
             <MintBanner className="mt-8 grid h-[86px] grid-cols-[341px_341px_1fr] items-center !rounded-2xl !px-9 !py-0">
                 {SERVICES.map(({ icon: Icon, title, desc }) => (

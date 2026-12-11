@@ -31,16 +31,16 @@ export default function BabyshopHome() {
                 {/* 메뉴 아이콘은 검색창 아래의 상품 영역만 바꾸고, 그 아래 구성은 그대로 둔다. */}
                 {menu === "all" ? (
                     <>
-                        <div id={filtering ? undefined : "products"} className="mt-22.5 scroll-mt-6">
+                        <div id={filtering ? undefined : "products"} className="mt-24 scroll-mt-6">
                             <ProductSection
                                 eyebrow="MOM'S FAVORITES"
-                                title="산모 인기·추천 상품 Best"
+                                title="산모 인기·추천 상품 TOP 10"
                                 desc="엄마의 편안한 하루를 위한 아이템을 모았어요."
                                 products={top10}
                                 expandable
                             />
                         </div>
-                        <div className="mt-25">
+                        <div className="mt-24">
                             <ProductSection
                                 title="처음 만나는, 우리 아기 베스트"
                                 desc="작은 일상에 포근함을 더하는 인기 아이템"
@@ -51,20 +51,20 @@ export default function BabyshopHome() {
                         </div>
                     </>
                 ) : (
-                    <div className="mt-22.5">
+                    <div className="mt-24">
                         {/* key: 분류를 바꾸면 더보기 상태를 처음으로 되돌린다. */}
                         <CategoryProducts key={menu} category={menu} />
                     </div>
                 )}
-                <div className={menu === "all" ? "mt-37" : "mt-31"}>
+                <div className="mt-30">
                     <EventCards />
                 </div>
                 {filtering && (
-                    <div className={menu === "all" ? "mt-43.5" : "mt-30"}>
+                    <div className="mt-30">
                         <FilterSection />
                     </div>
                 )}
-                <div className="mt-22 [&>div]:py-10">
+                <div className="mt-24 [&>div]:py-10">
                     <BabyshopFooterBanner />
                 </div>
             </div>

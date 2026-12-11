@@ -148,7 +148,7 @@ export default function MobileCart() {
                         </div>
                         <div className="flex items-start gap-3 rounded-2xl bg-[#7359D9] px-5 py-5 text-white">
                             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white"><Heart className="size-4 text-[#7359D9]" /></span>
-                            <div><p className="text-[14px] font-bold">엄마의 쉼도, 소중한 준비니까.</p><p className="mt-1 text-[10px] leading-4.5 opacity-90">장바구니 상품은 30일 동안 보관돼요.<br />품절되거나 가격이 내려가면 알려드릴게요.</p></div>
+                            <div><p className="text-[14px] font-bold">엄마의 쉼도, 소중한 준비니까.</p><p className="mt-1 text-[10px] leading-4.5 opacity-90">담아 둔 상품은 이 브라우저에 저장돼요.<br />품절되거나 가격이 달라질 수 있으니, 주문 전에 한 번 더 확인해 주세요.</p></div>
                         </div>
                         <div className="space-y-4 rounded-2xl bg-bs-mint px-5 py-6 text-white">
                             {[{ icon: Check, text: "주차에 맞춰 차근차근" }, { icon: Heart, text: "엄마를 생각한 셀렉션" }, { icon: Gift, text: "소중한 첫 선물을 위한 선물 포장" }].map(({ icon: Icon, text }) => (

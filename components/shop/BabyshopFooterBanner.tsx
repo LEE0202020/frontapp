@@ -4,7 +4,7 @@ import MintBanner from "./MintBanner";
 
 const ITEMS = [
     { icon: Leaf, title: "주차에 맞춰 차근차근", desc: "나에게 필요한 준비부터" },
-    { icon: Heart, title: "취향을 담아 차곡차곡", desc: "마음에 드는 아이템은 찜하기" },
+    { icon: Heart, title: "취향을 담아 차곡차곡", desc: "마음에 드는 아이템은 좋아요로 모아요" },
     { icon: Gift, title: "작은 시작에 다정함을", desc: "소중한 첫 만남을 위한 선물" },
 ];
 

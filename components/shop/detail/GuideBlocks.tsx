@@ -1,13 +1,21 @@
+import { Info } from "lucide-react";
+import { cn } from "@/lib/utils";
 import YellowBanner from "../YellowBanner";
 
 // 상품 문의 · 배송 안내 · 교환/반품 안내가 함께 쓰는 노란색 안내 박스
-export function GuideNotice({ title, lines }: { title: string; lines: string[] }) {
+export function GuideNotice({ title, lines, className }: { title: string; lines: string[]; className?: string }) {
     return (
-        <YellowBanner className="px-7 py-10 md:px-14">
-            <h3 className="text-[20px] font-bold leading-6 text-bs-ink">{title}</h3>
-            <ul className="mt-2.5 text-[20px] leading-6.5 text-bs-ink">
-                {lines.map((l) => <li key={l} className="break-keep">{l}</li>)}
-            </ul>
+        <YellowBanner className={cn("flex items-center justify-between gap-10 px-7 py-10 md:px-14", className)}>
+            <div className="max-w-3xl">
+                <h3 className="text-[22px] font-bold leading-7 text-bs-ink">{title}</h3>
+                <ul className="mt-4 space-y-1.5 text-[20px] leading-8 text-bs-ink/80">
+                    {lines.map((l) => <li key={l} className="break-keep">{l}</li>)}
+                </ul>
+            </div>
+            {/* 오른쪽이 비어 보이지 않도록 놓는 장식 아이콘 */}
+            <span aria-hidden="true" className="hidden size-24 shrink-0 items-center justify-center rounded-full bg-white/45 md:flex">
+                <Info className="size-11 text-bs-ink/60" strokeWidth={1.5} />
+            </span>
         </YellowBanner>
     );
 }

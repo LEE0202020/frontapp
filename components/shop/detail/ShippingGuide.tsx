@@ -21,7 +21,7 @@ export default function ShippingGuide() {
             </div>
 
             <div className="mt-8">
-                <GuideNotice title="배송 전 꼭 확인해 주세요" lines={["배송지 변경은 출고 전까지만 가능합니다. 상품 문의를 통해 요청해 주세요.", "주말·공휴일, 주문량 증가 및 택배사 사정에 따라 배송이 지연될 수 있습니다."]} />
+                <GuideNotice title="배송 전 꼭 확인해 주세요" lines={["배송지 변경은 출고 전까지만 가능하니, 상품 문의를 통해 미리 요청해 주세요.", "주말·공휴일, 주문량 증가나 택배사 사정에 따라 배송이 조금 늦어질 수 있어요."]} />
             </div>
         </div>
     );

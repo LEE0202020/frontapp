@@ -4,10 +4,10 @@
 // 이모지 글자는 컴퓨터마다 모양이 달라서 이미지 파일을 씁니다. (Microsoft Fluent Emoji, MIT 라이선스)
 const ITEMS = [
     ["baby-bottle", "right-[4%] top-[16%] size-16", 0],
-    ["t-shirt", "right-[620px] top-[14%] size-14 max-xl:hidden!", 1.5],
-    ["socks", "right-[620px] bottom-[12%] size-13 max-xl:hidden!", 3],
+    ["t-shirt", "right-[620px] top-[14%] size-14", 1.5],
     ["yellow-heart", "right-[5%] bottom-[16%] size-11", 4.5],
     ["white-heart", "left-[42%] top-[44%] size-8", 2.2],
+    ["teddy-bear", "right-[620px] bottom-[12%] size-14", 0.8],
 ] as const;
 
 export default function Hero() {

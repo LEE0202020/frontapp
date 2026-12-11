@@ -128,8 +128,8 @@ export default function GuideList({ articles }: { articles: GuideArticle[] }) {
                 ) : (
                     <>
                         <h3 role="status" className="sr-only">{category} {filtered.length}건</h3>
-                        <div className={filtered.length > 0 ? "border-b border-[#E8ECEB]" : undefined}>
-                            {visible.map((article) => <GuideCard key={article.id} article={article} open={openId === article.id} onToggle={() => setOpenId(openId === article.id ? null : article.id)} />)}
+                        <div className="space-y-3.75">
+                            {visible.map((article) => <GuideCard key={article.id} boxed article={article} open={openId === article.id} onToggle={() => setOpenId(openId === article.id ? null : article.id)} />)}
                             {filtered.length === 0 && (
                                 <div className="rounded-[28px] border border-[#CFCFCF] bg-white py-16 text-center">
                                     <p className="text-[19px] font-bold">일치하는 정보가 없어요.</p>

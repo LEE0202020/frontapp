@@ -9,7 +9,7 @@ import ProductThumb from "../ProductThumb";
 import SubPageShell from "./SubPageShell";
 import { Product } from "@/types/shop/shop.type";
 import { cn } from "@/lib/utils";
-import YellowBanner from "../YellowBanner";
+import { GuideNotice } from "../detail/GuideBlocks";
 
 const SORTS = [
     { key: "recent", label: "최근 담은 순" },
@@ -57,10 +57,10 @@ export default function LikePage() {
             </div>
 
             {list.length === 0 ? (
-                <div className="py-24 text-center">
+                <div className="py-16 text-center">
                     <Heart className="mx-auto size-10 text-bs-mint/60" strokeWidth={1.5} />
                     <p className="mt-5 text-[20px] font-bold text-[#284C45]">아직 좋아요한 상품이 없어요</p>
-                    <p className="mt-2 text-[20px] text-bs-sub">마음에 드는 상품의 하트를 눌러 담아 보세요.</p>
+                    <p className="mt-2 text-[20px] text-bs-sub">마음에 드는 상품의 하트를 눌러 보세요.</p>
                     <Link href="/shop" className="mt-8 inline-block rounded-full bg-bs-mint px-10 py-3.5 text-[20px] font-bold text-white transition hover:brightness-95">베이비샵 둘러보기</Link>
                 </div>
             ) : (
@@ -92,13 +92,11 @@ export default function LikePage() {
                 </div>
             )}
 
-            <YellowBanner className="mt-16 flex h-42 items-center gap-4 pl-13.5">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white"><Heart className="size-5 text-[#B8A23A]" /></span>
-                <div>
-                    <p className="text-[19px] font-bold text-[#284C45]">마음에 드는 준비를 차곡차곡</p>
-                    <p className="mt-1.5 text-[20px] text-[#A69D57]">가격과 혜택은 상품 페이지에서 확인해 주세요.</p>
-                </div>
-            </YellowBanner>
+            <GuideNotice
+                className="mt-12 py-7"
+                title="마음에 드는 준비를 차곡차곡"
+                lines={["좋아요한 상품은 여기에 모여요.", "마음이 정해지면 바로 장바구니에 담아 보세요."]}
+            />
         </SubPageShell>
     );
 }

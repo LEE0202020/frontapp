@@ -17,7 +17,7 @@ export default function CategoryMenu() {
     };
 
     return (
-        <nav ref={nav} aria-label="카테고리" className="scroll-mt-6 grid grid-cols-4 gap-y-6 md:flex md:justify-between md:px-1">
+        <nav ref={nav} id="category-menu" aria-label="카테고리" className="scroll-mt-6 grid grid-cols-4 gap-y-6 md:flex md:justify-between md:px-1">
             {CATEGORIES.map((c, i) => (
                 <button key={c.key} type="button" aria-pressed={menu === c.key} onClick={() => select(c.key)} className="group flex flex-col items-center gap-3">
                     {/* menu.png 스프라이트를 8개로 분리한 아이콘 */}
