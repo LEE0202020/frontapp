@@ -31,6 +31,8 @@ function HomeContent({ data }: { data: PregnancyHomeDTO }) {
     const fetus = data.fetuses.find((item) => item.id === selectedFetusId) ?? data.fetuses[0];
     const name = fetus?.fetus_name ?? "우리 아이";
     const weeks = `${data.gestational_weeks}주 ${data.gestational_days}일`;
+    // 임신 0일째 날짜: 기준일에서 임신 일수를 뺀 날짜입니다.
+    const startDate = new Date(Date.parse(data.as_of_date) - (data.gestational_weeks * 7 + data.gestational_days) * 86_400_000).toISOString().slice(0, 10);
     const progress = Math.min(100, Math.max(0, ((data.gestational_weeks * 7 + data.gestational_days) / 280) * 100));
     const schedule = data.upcoming_schedules.find((item) => `${item.source}-${item.id}` === selectedScheduleKey) ?? data.upcoming_schedules[0];
     const stats = [
@@ -106,7 +108,7 @@ function HomeContent({ data }: { data: PregnancyHomeDTO }) {
                     )}
                     {canWrite && data.pregnancy_status === "PREBIRTH" && <CareTeam pregnancyId={data.pregnancy_id} />}
                 </section>
-                {canWrite && data.pregnancy_status === "PREBIRTH" && <HomeEndRequest pregnancyId={data.pregnancy_id} fetuses={data.fetuses} initialRequests={data.end_requests ?? []} />}
+                {canWrite && data.pregnancy_status === "PREBIRTH" && <HomeEndRequest pregnancyId={data.pregnancy_id} startDate={startDate} />}
             </div>
         </div>
     );

@@ -16,10 +16,14 @@ export function RecordNotice({ children }: { children: string }) {
     </div>;
 }
 
-function Identity({ record }: { record: PrenatalRecordDetail }) {
+function Identity({ record, stacked = false }: { record: PrenatalRecordDetail; stacked?: boolean }) {
     const fields = [["진료기관", record.hospital_name], ["의료진", record.doctor_name]]
         .filter(([, value]) => value?.trim());
     if (!fields.length) return null;
+    if (stacked) return <>{fields.map(([label, value]) => <div key={label}>
+        <h4 className="mb-2 font-bold">{label}</h4>
+        <p className="wrap-anywhere text-[20px] leading-8 text-mute">{value}</p>
+    </div>)}</>;
     return <dl className={`grid gap-3 ${fields.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {fields.map(([label, value]) => <div key={label} className="min-w-0 rounded-2xl bg-brand-subtle/65 px-4 py-3">
             <dt className="text-[20px] text-mute">{label}</dt>
@@ -51,7 +55,7 @@ export default function RecordDetails({ pregnancyId, id, preview = false }: { pr
             <h3 className="wrap-anywhere text-2xl font-extrabold">{record.title}</h3>
             <p className="mt-2 text-[20px] text-mute">{date}</p>
         </div>
-        <Identity record={record} />
+        <Identity record={record} stacked />
         {notes && <div><h4 className="mb-2 font-bold">검진 내용</h4><p className="line-clamp-4 whitespace-pre-wrap wrap-anywhere text-[20px] leading-8 text-mute">{notes}</p></div>}
         <Link href={`${base}/records/${record.id}`} className={`${buttonClass} w-full`}>진료기록 자세히 보기</Link>
     </div>;

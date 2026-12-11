@@ -74,7 +74,6 @@ export default function CommunityWriteForm({ formId, initialPost, defaultCategor
     const queryClient = useQueryClient();
     const photoInputRef = useRef<HTMLInputElement>(null);
     const videoInputRef = useRef<HTMLInputElement>(null);
-    const [isPublic, setIsPublic] = useState(true);
     const [category, setCategory] = useState<CommunityCategory>(startCategory);
     const [prefix, setPrefix] = useState<CommunityPrefix>(() => toPrefix(startCategory, initialPost?.prefix));
     const [title, setTitle] = useState(initialPost?.title ?? "");
@@ -214,7 +213,6 @@ export default function CommunityWriteForm({ formId, initialPost, defaultCategor
     const resetForm = () => {
         photos.forEach((photo) => URL.revokeObjectURL(photo.preview));
         videos.forEach((video) => URL.revokeObjectURL(video.url));
-        setIsPublic(true);
         setCategory(startCategory);
         setPrefix(toPrefix(startCategory));
         setTitle("");
@@ -249,7 +247,7 @@ export default function CommunityWriteForm({ formId, initialPost, defaultCategor
         const placedPlaces = content.media.flatMap((item) => places.filter((other) => other.key === item.key));
 
         const payload: CommunityPostPayload = {
-            isPublic,
+            isPublic: true,
             category,
             prefix,
             title: title.trim(),
@@ -309,24 +307,7 @@ export default function CommunityWriteForm({ formId, initialPost, defaultCategor
 
     return (
         <form id={formId} onSubmit={handleSubmit} className="rounded-3xl bg-white p-10 shadow-[0_6px_24px_rgb(0_0_0/0.04)]">
-            <div className="flex items-start justify-between gap-6">
-                <div>
-                    <h2 className="text-[20px] font-bold">공개 설정</h2>
-                    <p className="mt-2 text-[20px] text-[#8A9A90]">커뮤니티 멤버에게만 보여요. 검색에는 노출되지 않습니다.</p>
-                </div>
-                <button
-                    type="button"
-                    role="switch"
-                    aria-checked={isPublic}
-                    aria-label="커뮤니티 멤버에게 공개"
-                    onClick={() => setIsPublic((prev) => !prev)}
-                    className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${isPublic ? "bg-primary" : "bg-[#D5DDD8]"}`}
-                >
-                    <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${isPublic ? "left-7" : "left-1"}`} />
-                </button>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-6">
                 <div>
                     <label htmlFor={`${formId}-board`} className="text-[20px] font-bold">게시판</label>
                     <select

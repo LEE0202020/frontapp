@@ -2,6 +2,8 @@ import type { ApiResponseDTO } from "@/types/common/common.type";
 import type {
     PregnancyCreateRequestDTO,
     PregnancyCreateResponseDTO,
+    PregnancyEndRequestDTO,
+    PregnancyEndResponseDTO,
     PregnancyUpdateRequestDTO,
     PregnancyUpdateResponseDTO,
     PregnancyVO,
@@ -45,7 +47,6 @@ export const createPregnancyApi = async (
 
 // 임신 정보 + 태아 정보를 한 번에 수정합니다.
 // 백엔드 PUT /pregnancies/{id}. 본인 임신만 수정할 수 있고, 목록에 없는 기존 태아는 삭제됩니다(기록이 있는 태아는 409).
-// 태아의 end_requested가 true면 같은 요청으로 임신 종료 신청(검토중)도 생성합니다.
 export const updatePregnancyApi = async (
     pregnancyId: number | string,
     dto: PregnancyUpdateRequestDTO,
@@ -67,23 +68,24 @@ export const updatePregnancyApi = async (
     return response.json();
 };
 
-// 임신 종료 신청을 취소(삭제)합니다. 백엔드 DELETE /pregnancies/{id}/end-requests/{endRequestId}.
-// 검토중(CONSIDERING)인 본인 신청만 가능하고, 의료진이 요청한 종료는 409입니다.
-export const cancelEndRequestApi = async (
+// 임신을 종료합니다. 백엔드 POST /pregnancies/{id}/end. 종료 종류와 종료일을 보내면 바로 종료되고, 되돌릴 수 없습니다.
+export const endPregnancyApi = async (
     pregnancyId: number | string,
-    endRequestId: number | string,
-): Promise<ApiResponseDTO<null>> => {
-    const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/pregnancies/${encodeURIComponent(String(pregnancyId))}/end-requests/${encodeURIComponent(String(endRequestId))}`,
-        {
-            method: "DELETE",
-            credentials: "include",
+    dto: PregnancyEndRequestDTO,
+): Promise<ApiResponseDTO<PregnancyEndResponseDTO>> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/pregnancies/${encodeURIComponent(String(pregnancyId))}/end`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
         },
-    );
+        credentials: "include",
+        body: JSON.stringify(dto),
+    });
 
     if (!response.ok) {
+        // 400(종료일 오류), 409(이미 종료됨) 등 HTTPException의 detail을 그대로 보여줍니다.
         const error = await response.json().catch(() => null);
-        throw new Error(typeof error?.detail === "string" ? error.detail : "임신 종료 신청 취소에 실패했습니다.");
+        throw new Error(typeof error?.detail === "string" ? error.detail : "임신 종료에 실패했습니다.");
     }
 
     return response.json();
