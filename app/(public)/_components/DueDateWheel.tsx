@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// 출산 예정일을 날짜 선택 휠처럼 돌려 보여 줍니다.
-// 연·월·일 숫자가 세로로 연속해서 넘어가다가 점점 느려지며 예정일에서 멈춥니다. 화면에 처음 보일 때 한 번만 실행합니다.
+// 출산 예정일과 현재 주수를 날짜 선택 휠처럼 돌려 보여 줍니다.
+// 숫자가 세로로 연속해서 넘어가다가 점점 느려지며 실제 값에서 멈춥니다. 화면에 처음 보일 때 한 번만 실행합니다.
 
-// 세 휠은 같은 칸 수를 같은 감속 곡선으로 돌려 모두 아래에서 위로 넘어가게 합니다.
+// 모든 휠은 같은 칸 수를 같은 감속 곡선으로 돌려 모두 아래에서 위로 넘어가게 합니다.
 // 한 프레임에 반 칸 넘게 움직이면 눈에는 거꾸로 도는 것처럼 보이므로, 칸 수를 늘릴 때는 재생 시간도 함께 늘려야 합니다.
 const ROWS = 12;
 
@@ -34,15 +34,15 @@ function Wheel({ values, rolling, duration }: { values: string[]; rolling: boole
     );
 }
 
-export default function DueDateWheel({ value }: { value: string }) {
+// 대상이 화면에 처음 보일 때 휠을 한 번만 돌리기 시작합니다.
+function useRollOnView() {
     const ref = useRef<HTMLSpanElement>(null);
     const [rolling, setRolling] = useState(false);
-    const [year, month, day] = value.slice(0, 10).split("-").map(Number);
 
     useEffect(() => {
         const element = ref.current;
         if (!element) return;
-        // 날짜 전체가 화면에 들어오면 한 번 실행하고 관찰을 끝냅니다.
+        // 글자 전체가 화면에 들어오면 한 번 실행하고 관찰을 끝냅니다.
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) return;
             setRolling(true);
@@ -51,6 +51,13 @@ export default function DueDateWheel({ value }: { value: string }) {
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
+
+    return { ref, rolling };
+}
+
+export default function DueDateWheel({ value }: { value: string }) {
+    const { ref, rolling } = useRollOnView();
+    const [year, month, day] = value.slice(0, 10).split("-").map(Number);
 
     return (
         <span ref={ref}>
@@ -61,6 +68,22 @@ export default function DueDateWheel({ value }: { value: string }) {
                 <Wheel values={wheelValues(year, ROWS, 1, 9999).map(String)} rolling={rolling} duration={1500} />년{" "}
                 <Wheel values={wheelValues(month, ROWS, 1, 12).map(pad)} rolling={rolling} duration={1700} />월{" "}
                 <Wheel values={wheelValues(day, ROWS, 1, 31).map(pad)} rolling={rolling} duration={1900} />일
+            </span>
+        </span>
+    );
+}
+
+// 현재 임신 주수("40주 0일")를 예정일과 같은 휠로 보여 줍니다.
+export function GestationWheel({ weeks, days }: { weeks: number; days: number }) {
+    const { ref, rolling } = useRollOnView();
+
+    return (
+        <span ref={ref}>
+            <span className="sr-only">{`${weeks}주 ${days}일`}</span>
+            {/* 주 → 일 순서로 멈춥니다. 예정일이 지나 40주를 넘으면 그 주수까지 돌립니다. */}
+            <span aria-hidden="true">
+                <Wheel values={wheelValues(weeks, ROWS, 0, Math.max(40, weeks)).map(String)} rolling={rolling} duration={1500} />주{" "}
+                <Wheel values={wheelValues(days, ROWS, 0, 6).map(String)} rolling={rolling} duration={1700} />일
             </span>
         </span>
     );

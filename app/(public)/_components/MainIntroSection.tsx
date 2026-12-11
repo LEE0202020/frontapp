@@ -4,16 +4,18 @@ import { useEffect, useRef } from "react";
 import "./main-intro.css";
 
 const STAGE_HEIGHT = 1017;
-const BAND_TOP = 186; // 화면 내용(문구·영상)이 놓이는 띠의 위치와 높이
-const BAND_HEIGHT = 640;
+const VIDEO_CENTER = 546; // 화면 안에서 영상 가운데가 놓이는 위치(px)
+const VIDEO_HALF_RATIO = 672 / 1536 / 2; // 영상 너비 대비 높이의 절반 (원본 1536×672)
+const VIDEO_MAX_WIDTH = 2100; // 아래 영상의 max-w 와 같아야 합니다
+const TOP_GAP = 44; // 헤더와 영상 사이에 남기는 여백(px)
 const HEADER_HEIGHT = 80; // 공통 헤더(sticky)의 높이
 const SCRUB_DISTANCE = 4200; // 영상 전체를 지나가는 데 필요한 스크롤 거리(px). 클수록 아기가 천천히 움직입니다.
 const FOLLOW_SPEED = 0.14; // 영상이 스크롤 위치를 따라가는 부드러움 (클수록 빠르게 따라갑니다)
 const END_MARGIN = 0.05; // 영상의 맨 끝으로 이동하면 일부 환경에서 앞 장면이 그려질 수 있어, 끝 직전(초)에서 멈춥니다.
 const VIDEO_SRC = "/assets/videos/main-banner.mp4";
 
-// 화면 높이가 작아도 내용 띠(BAND)가 헤더 아래 가운데에 오도록 고정 위치를 정합니다.
-const STICKY_TOP = `min(${HEADER_HEIGHT}px, calc(${HEADER_HEIGHT}px + (100vh - ${HEADER_HEIGHT}px - ${BAND_HEIGHT}px) / 2 - ${BAND_TOP}px))`;
+// 영상 윗변이 헤더에서 TOP_GAP 만큼 아래에 오도록 고정 위치를 정합니다. 영상 높이는 화면 너비에 비례해 달라집니다.
+const STICKY_TOP = `calc(${HEADER_HEIGHT + TOP_GAP}px - ${VIDEO_CENTER}px + min(100vw, ${VIDEO_MAX_WIDTH}px) * ${VIDEO_HALF_RATIO})`;
 
 const headingClass = "absolute top-[328px] left-0 z-10 text-[56px] leading-[75px] font-bold tracking-[-0.065em] whitespace-nowrap text-ink";
 
