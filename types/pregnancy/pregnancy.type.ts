@@ -24,10 +24,8 @@ export interface PregnancyCreateRequestDTO {
 }
 
 // 수정 요청: 이미 등록된 태아는 id를 함께 보내고, 새로 추가한 태아는 id 없이 보냅니다.
-// end_requested가 true면 해당 태아에 대한 임신 종료 신청(검토중)이 생성됩니다. 등록된 태아만 가능합니다.
 export interface FetusUpdateRequestDTO extends FetusCreateRequestDTO {
     id?: number;
-    end_requested?: boolean;
 }
 
 // 백엔드 PregnancyUpdateDTO와 맞춘 타입입니다. 임신 상태(pregnancy_status)는 보내지 않습니다.
@@ -35,18 +33,13 @@ export interface PregnancyUpdateRequestDTO extends Omit<PregnancyCreateRequestDT
     fetuses: FetusUpdateRequestDTO[];
 }
 
-// 임신 종료 신청 상태: 수락 / 반려 / 검토중 / 의료진 요청 취소
-export type PregEndRequestStatus = "ACCEPT" | "REJECT" | "CONSIDERING" | "CANCELLED";
+// 임신 종료 종류: 조산 / 유산 / 만삭 (산모가 직접 선택)
+export type PregnancyEndOutcome = "PREMATUREBIRTH" | "ABORTION" | "FULLTERM";
 
-export interface PregnancyEndRequestVO {
-    id: number;
-    // 종료 종류와 종료일은 의사가 확정할 때 채워집니다.
-    preg_end_request_outcome: "PREMATUREBIRTH" | "ABORTION" | "FULLTERM" | null;
-    preg_end_request_ended_on: string | null;
-    preg_end_request_status: PregEndRequestStatus;
-    preg_end_request_confirmed_at: string | null;
-    fetus_id: number;
-    doctor_id: number | null;
+// 임신 종료 요청. 백엔드 POST /pregnancies/{id}/end. 보내는 즉시 임신이 종료됩니다.
+export interface PregnancyEndRequestDTO {
+    outcome: PregnancyEndOutcome;
+    ended_on: string; // YYYY-MM-DD
 }
 
 export interface FetusVO {
@@ -68,6 +61,8 @@ export interface PregnancyVO {
     pregnancy_due_date: string | null;
     pregnancy_status: string;
     pregnancy_ended_on: string | null;
+    // 종료된 임신의 종료 종류. 임신 중에는 null입니다.
+    pregnancy_end_outcome: PregnancyEndOutcome | null;
     pregnancy_premature_birth: number;
     pregnancy_miscarriage: number;
     user_id: number;
@@ -78,7 +73,7 @@ export interface PregnancyCreateResponseDTO {
     fetuses: FetusVO[];
 }
 
-export interface PregnancyUpdateResponseDTO extends PregnancyCreateResponseDTO {
-    // 이번 수정으로 생성된 임신 종료 신청
-    end_requests: PregnancyEndRequestVO[];
-}
+export type PregnancyUpdateResponseDTO = PregnancyCreateResponseDTO;
+
+// 임신 종료 응답: 종료된 임신 정보(상태 BIRTH, 종료일, 종료 종류)와 태아 목록
+export type PregnancyEndResponseDTO = PregnancyCreateResponseDTO;
