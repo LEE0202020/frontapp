@@ -36,6 +36,7 @@ export interface MainPageDTO {
     is_guardian: boolean; // 본인 임신이 없는 보호자. journey 가 있으면 연결된 산모의 정보입니다.
     journey: MainJourneyDTO | null;
     month_schedule: MainMonthScheduleDTO | null;
+    birth_journey?: MainJourneyDTO | null; // 출산(정상·조산)이 확정된 임신. 주수는 출산일 기준
     popular_posts: MainPopularPostDTO[];
 }
 

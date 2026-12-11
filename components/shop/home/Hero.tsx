@@ -1,12 +1,13 @@
 "use client";
 
-// 배너에 둥둥 떠 있는 아기용품: [그림, 위치·크기, 움직임 시작 시점(초)]
+// 배너에 둥둥 떠 있는 아기용품: [그림 파일, 위치·크기, 움직임 시작 시점(초)]
+// 이모지 글자는 컴퓨터마다 모양이 달라서 이미지 파일을 씁니다. (Microsoft Fluent Emoji, MIT 라이선스)
 const ITEMS = [
-    ["🍼", "right-[4%] top-[16%] text-[52px]", 0],
-    ["👕", "right-[620px] top-[14%] text-[46px] max-xl:hidden!", 1.5],
-    ["🧦", "right-[620px] bottom-[12%] text-[42px] max-xl:hidden!", 3],
-    ["💛", "right-[5%] bottom-[16%] text-[34px]", 4.5],
-    ["🤍", "left-[42%] top-[44%] text-[26px]", 2.2],
+    ["baby-bottle", "right-[4%] top-[16%] size-16", 0],
+    ["t-shirt", "right-[620px] top-[14%] size-14 max-xl:hidden!", 1.5],
+    ["socks", "right-[620px] bottom-[12%] size-13 max-xl:hidden!", 3],
+    ["yellow-heart", "right-[5%] bottom-[16%] size-11", 4.5],
+    ["white-heart", "left-[42%] top-[44%] size-8", 2.2],
 ] as const;
 
 export default function Hero() {
@@ -16,7 +17,7 @@ export default function Hero() {
             <div aria-hidden="true" className="absolute inset-x-0 -top-26 bottom-8 [border-image:radial-gradient(circle_at_calc(50%_+_290px)_60%,#FFFDF4_0px,#FFFBEA_160px,#FFF8D6_300px,#FFF5BF_440px,#FFF2A6_580px,#FFEF89_720px,#FFEC6B_900px)_fill_0//0_100vw]" />
             <div className="relative flex items-center justify-between gap-8 px-6 py-8 md:min-h-145 md:px-16">
                 <div>
-                    <h1 className="font-nanum-square-round text-[52px] font-extrabold leading-[1.25] tracking-tight text-bs-ink">
+                    <h1 className="font-pretendard text-[52px] font-extrabold leading-[1.25] tracking-wide text-bs-ink">
                         엄마의 오늘과<br />아기의 첫날을 위해
                     </h1>
                     <p className="mt-5 text-[20px] leading-relaxed text-bs-ink/65">
@@ -29,15 +30,15 @@ export default function Hero() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/assets/images/shop/hero.png" alt="출산 준비물 바구니와 함께 앉아 있는 임산부" className="relative h-100 w-auto" />
                 </div>
-                {ITEMS.map(([icon, position, delay]) => (
-                    <span
-                        key={icon}
-                        aria-hidden="true"
-                        className={`bs-float pointer-events-none absolute hidden select-none leading-none drop-shadow-[0_6px_6px_rgb(150_120_0/0.18)] lg:block ${position}`}
+                {ITEMS.map(([name, position, delay]) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                        key={name}
+                        src={`/assets/images/shop/emoji/${name}.png`}
+                        alt=""
+                        className={`bs-float pointer-events-none absolute hidden select-none drop-shadow-[0_6px_6px_rgb(150_120_0/0.18)] lg:block ${position}`}
                         style={{ animationDelay: `-${delay}s` }}
-                    >
-                        {icon}
-                    </span>
+                    />
                 ))}
             </div>
         </section>

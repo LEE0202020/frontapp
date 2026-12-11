@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { REGISTER_PREGNANCY_HREF } from "@/lib/pregnancy/default-mother";
 import type { MainJourneyDTO, MainStatus } from "@/types/main/main.type";
-import DueDateWheel from "./DueDateWheel";
+import DueDateWheel, { GestationWheel } from "./DueDateWheel";
 import JourneyBaby from "./JourneyBaby";
 import JourneyScenery from "./JourneyScenery";
 import "./journey-section.css";
@@ -79,11 +79,12 @@ const actionClass ="inline-flex h-11 shrink-0 items-center rounded-pill bg-prima
 interface JourneySectionProps {
     status: MainStatus;
     journey: MainJourneyDTO | null;
+    isBorn?: boolean; // 출산(정상·조산)이 확정된 상태
     onRetry: () => void;
 }
 
 // "우리의 40주 여정": 현재 주수·예정일 카드와 주차 타임라인
-export default function JourneyScene({ status, journey, onRetry }: JourneySectionProps) {
+export default function JourneyScene({ status, journey, isBorn = false, onRetry }: JourneySectionProps) {
     const weeks = journey ? `${journey.gestational_weeks}주 ${journey.gestational_days}일` : "";
     // 발자국은 왼쪽에서 오른쪽으로 이어집니다. 아기는 지난 주차 위치에 있고, 주차가 늘수록 오른쪽의 엄마에게 다가갑니다.
     const elapsed = journey ? Math.min(TOTAL_WEEKS, journey.gestational_weeks + journey.gestational_days / 7) : 0;
@@ -94,7 +95,11 @@ export default function JourneyScene({ status, journey, onRetry }: JourneySectio
     const lastFootprintX = babyX - FOOTPRINT_GAP;
     const footprintCount = elapsed > 0 ? Math.max(0, Math.floor((lastFootprintX - BAR_START_X - FOOTPRINT_HALF) / FOOTPRINT_STEP) + 1) : 0;
     const remainingDays = journey ? Math.max(0, TOTAL_WEEKS * 7 - (journey.gestational_weeks * 7 + journey.gestational_days)) : TOTAL_WEEKS * 7;
-    const progressText = journey
+    // 출산했거나 40주 0일 이상이면 걸어가는 아기와 엄마 대신 포옹 이미지를 보여 줍니다.
+    const isHugging = isBorn || (journey?.gestational_weeks ?? 0) >= TOTAL_WEEKS;
+    const progressText = isBorn
+        ? `임신 ${weeks}에 출산`
+        : journey
         ? `임신 ${weeks}, 40주까지 ${Math.floor(remainingDays / 7)}주 ${remainingDays % 7}일 남음`
         : "임신 주차 정보 없음";
 
@@ -185,7 +190,7 @@ export default function JourneyScene({ status, journey, onRetry }: JourneySectio
                                 <Image src="/assets/images/main/journey-leaf.png" alt="" width={70} height={72} unoptimized />
                                 <div>
                                     <dt className="text-[17px] font-bold text-mute">지금 우리 아기는</dt>
-                                    <dd className="mt-2 text-[24px] font-extrabold whitespace-nowrap text-ink">{journey ? `${weeks} 이에요` : "확인 중…"}</dd>
+                                    <dd className="mt-2 text-[24px] font-extrabold whitespace-nowrap text-ink">{/* 주수 숫자도 예정일처럼 휠로 돌다가 현재 주수에서 멈춥니다. */}{journey ? <><GestationWheel weeks={journey.gestational_weeks} days={journey.gestational_days} /> 이에요</> : "확인 중…"}</dd>
                                 </div>
                             </div>
                             <div className="flex items-center gap-[17px]">
@@ -203,9 +208,14 @@ export default function JourneyScene({ status, journey, onRetry }: JourneySectio
                 <Image src="/assets/images/main/journey-heart.png" alt="" width={70} height={66} className="absolute top-[366px] -left-[72px] journey-heart-float" />
                 <Image src="/assets/images/main/journey-squiggle.png" alt="" width={76} height={58} className="absolute top-[190px] left-[1346px] journey-squiggle-sway" />
                 <span aria-hidden="true" className="absolute top-[852px] left-[1136px] h-[28px] w-[160px] rounded-[50%] bg-[#4f7f2c]/35 blur-md" style={{ marginTop: pathLift(MOM_CENTER_X) }} />
-                <Image src="/assets/images/main/journey-mom.png" alt="" width={207} height={374} className="absolute top-[497px] left-[1113px] -scale-x-100 journey-mom-breath" style={{ marginTop: pathLift(MOM_CENTER_X) }} />
+                {isHugging ? (
+                    // 포옹 이미지: 엄마와 같은 높이·발 위치·가운데에 두고 원본 비율(896×1287)을 유지합니다.
+                    <Image src="/assets/images/main/journey-hug.png" alt="" width={260} height={374} unoptimized className="absolute top-[497px] left-[1086px] journey-mom-breath" style={{ marginTop: pathLift(MOM_CENTER_X) }} />
+                ) : (
+                    <Image src="/assets/images/main/journey-mom.png" alt="" width={207} height={374} className="absolute top-[497px] left-[1113px] -scale-x-100 journey-mom-breath" style={{ marginTop: pathLift(MOM_CENTER_X) }} />
+                )}
 
-                {journey && (
+                {journey && !isHugging && (
                     <div className="absolute top-[565px] w-[276px] -translate-x-1/2" style={{ left: babyX, marginTop: pathLift(babyX) }}>
                         <span aria-hidden="true" className="absolute bottom-[-6px] left-1/2 h-[22px] w-[110px] -translate-x-1/2 rounded-[50%] bg-[#4f7f2c]/35 blur-md" />
                         <div className="relative">

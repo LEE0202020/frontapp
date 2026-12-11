@@ -45,11 +45,9 @@
     body:has(.bs-shop) > div > main { width: 100%; min-width: 0; }
 }
 
-/* 홈 배너의 아기용품이 천천히 위아래로 움직인다. 동작 줄이기를 켜면 멈춘다. */
-@media (prefers-reduced-motion: no-preference) {
-    .bs-float {
-        animation: bs-float 6s ease-in-out infinite;
-    }
+/* 홈 배너의 아기용품이 천천히 위아래로 움직인다. 팀원 컴퓨터 설정과 상관없이 항상 움직인다. */
+.bs-float {
+    animation: bs-float 6s ease-in-out infinite;
 }
 
 @keyframes bs-float {

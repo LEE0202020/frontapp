@@ -38,6 +38,8 @@ export default function MainContainer() {
     // 커뮤니티는 비로그인도 볼 수 있으므로 실제 인기글을 보여주고, 글이 하나도 없을 때만 예시 글로 채웁니다.
     const isPreviewPosts = isGuest && !data?.popular_posts.length;
     const journey = data?.journey ?? null;
+    // 출산이 확정되면 40주 여정 영역만 출산일 기준 정보와 포옹 이미지로 바꿉니다.
+    const birthJourney = data?.birth_journey ?? null;
     // 보호자에게는 등록 화면 대신 마이페이지의 연결된 산모 목록을 안내합니다.
     const startHref = journey ? `/pregnancies/${journey.pregnancy_id}` : status === "waiting" ? "/my#linked-mothers" : "/pregnancies/new";
     const handleRetry = () => void refetch();
@@ -46,7 +48,7 @@ export default function MainContainer() {
         // data-full-bleed: UserPageLayout 이 이 화면만 본문 폭을 화면 전체로 넓힙니다.
         <div data-full-bleed className="bg-surface">
             <MainIntroSection />
-            <JourneyScene status={status} journey={isGuest ? PREVIEW_JOURNEY : journey} onRetry={handleRetry} />
+            <JourneyScene status={birthJourney ? "ready" : status} journey={isGuest ? PREVIEW_JOURNEY : birthJourney ?? journey} isBorn={birthJourney !== null} onRetry={handleRetry} />
             <ScheduleSection status={status} journey={journey} monthSchedule={isGuest ? PREVIEW_MONTH_SCHEDULE : data?.month_schedule ?? null} onRequireLogin={handleRequireLogin} />
             <PromoStackSection />
             {/* 커뮤니티 영역의 배경색은 영역 파일을 건드리지 않고 이 래퍼에서 지정합니다. */}
