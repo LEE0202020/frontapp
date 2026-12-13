@@ -301,10 +301,17 @@ function DashboardContent({ data }: { data: MyDashboardData }) {
                             {profile.user_name} · {profile.user_phone}
                         </p>
                         {ongoing[0]?.days != null && (
-                            <p className="mt-4 rounded-full bg-teal-50 px-4 py-2 text-[20px] font-bold text-teal-800">
-                                임신 {Math.floor(ongoing[0].days / 7)}주{" "}
-                                {ongoing[0].days % 7}일 · 예정일{" "}
-                                {date(ongoing[0].due_date)}
+                            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[20px]">
+                                <span className="whitespace-nowrap rounded-full bg-teal-50 px-4 py-2 font-semibold text-teal-800">
+                                    임신 {Math.floor(ongoing[0].days / 7)}주 {ongoing[0].days % 7}일
+                                </span>
+                                {ongoing[0].due_date_at_40_weeks && (
+                                    <span className="text-slate-600">
+                                        예정일 <time dateTime={ongoing[0].due_date_at_40_weeks}>
+                                            {formatFullDate(ongoing[0].due_date_at_40_weeks)}
+                                        </time>
+                                    </span>
+                                )}
                             </p>
                         )}
                     </div>
