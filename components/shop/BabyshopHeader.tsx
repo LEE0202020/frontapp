@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
 import useBabyshopStore from "@/stores/shop/useBabyshopStore";
 import { getProduct } from "@/api/shop/shop.data";
-import SearchBar from "./SearchBar";
 
 // 본문에 자체 제목이 있는 하위 페이지
 const SUB_PAGES = ["category", "like", "order-history", "coupon", "customer-service", "cart", "order-form", "payment", "order-complete"];
@@ -37,11 +36,10 @@ export default function BabyshopHeader() {
                     </button>
                 </div>
             </div>
-            {/* 상품 상세에만 제목·검색 줄을 둔다. 홈의 검색창은 카테고리 아래에 있다. */}
+            {/* 상품 상세에만 제목 줄을 둔다. 검색창은 홈의 카테고리 아래에만 있다. */}
             {product && (
                 <div className="mt-9.5 flex items-center justify-between gap-4 px-13">
                     <Link href="/shop" className="text-2xl font-bold text-[#8B9996]">베이비샵</Link>
-                    <SearchBar className="w-72 md:w-127" />
                 </div>
             )}
         </header>
