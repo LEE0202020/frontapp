@@ -7,6 +7,7 @@ export interface PregnancySummary {
     status: string;
     days: number | null;
     due_date: string | null;
+    due_date_at_40_weeks: string | null;
     created_at: string;
     ended_on: string | null;
     reference_date: string;
